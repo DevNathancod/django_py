@@ -1,0 +1,123 @@
+{% load static %}
+{% load bootstrap5 %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+    <link rel="stylesheet" href="{% static "blog/css/index.css" %}">
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+</head>
+<body>
+    <nav class="navbar" style="background-color: #e3f2fd;" data-bs-theme="light">
+        <div class="container">
+            <a class="navbar-brand" href="#">Navbar</a>
+            <div class="nav" id="navbarNavDropdown">
+                <ul class="nav">
+                    <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Contato</a>
+                    <ul class="dropdown-menu" style="padding: 1rem;">
+                        <div class="card" style="width: 15rem;">
+                            <div class="card-body">
+                                <p class="card-text"> contate-me:</p>
+                                <a href="https://www.instagram.com/nethar_cruz/" class="card-link">Instagram</a></a>
+                                <a href="https://github.com/DevNathancod" class="card-link">GitHub</a>
+                            </div>
+                        </div>
+                    </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Sobre
+                    </a>
+                    <ul class="dropdown-menu" style="padding: 1rem;">
+                        <p>Minha inspiração quando vi minha namorada escreve umas tarefas na sua agenda 
+                        e pensei que site pode imprimirsua agenda completa. 
+                        Esse site pode estar em construção para melhorar novas mecanismos do site pela boa usabilidade.</p>
+                    </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="card" style="width: 45rem; margin: 2rem;">
+        <div class="card-body">
+            {% for task1 in tasks %}
+            <h5 class="card-title">{{task1.Titulo}}</h5>
+            <form action="" method="POST"> {% csrf_token %}
+                <label><p class="card-text">{{task1.Descricao}}</p></label>
+                <input type="text" name="Tarefa" class="form-control">
+                <label><p class="card-text">{{task1.Horario}}</p></label>
+                <input type="data" name="Horario" class="form-control">
+                <label><p class="card-text">{{task1.Semana}}</p></label>
+                <input type="text" name="Tarefa" class="form-control">
+                <button type="submit" value="criar tarefa" class="btn btn-info" style="margin:10px;">Salvar</a>
+            </form>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="card" style="width: 45rem; margin: 2rem;">
+        <div class="card-body">
+            <table class="table">
+                {% for task1 in tasks %}
+                <thead>
+                    <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">{{task1.Titulo}}</th>
+                    <th scope="col">{{task1.Horario}}</th>
+                    <th scope="col">{{task1.Semana}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                    <th scope="row">1</th>
+                    <td>Programar site</td>
+                    <td>16:30</td>
+                    <td>Segunda</td>
+                    </tr>
+                    <tr>
+                </tbody>
+                </table>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end"> Em construção:
+                    <button class="btn btn-outline-success me-md-2" type="input">Imprime</button>
+                    <button class="btn btn-outline-danger" type="reset">Limpar</button>
+                </div>
+                {% endfor %}
+                
+        </div>
+    </div>
+    <div class="card" style="width: 18rem; margin-left: 50rem; margin-top: -29.1rem;">
+        <div class="card-body">
+            <h5 class="card-title">Anuncie aqui</h5>
+            <p class="card-text">
+                Deseja informar seu anuncio aqui.
+            </p>
+        </div>
+    </div>
+    <div class="card" style="width: 18rem; margin-left: 50rem;">
+        <div class="card-body">
+            <h5 class="card-title">Anuncie aqui</h5>
+            <p class="card-text">
+                Deseja informar seu anuncio aqui.
+            </p>
+        </div>
+    </div>
+    <div class="card" style="width: 18rem; margin-left: 50rem;">
+        <div class="card-body">
+            <h5 class="card-title">Anuncie aqui</h5>
+            <p class="card-text">
+                Deseja informar seu anuncio aqui.
+            </p>
+        </div>
+    </div>    
+    <div style="background-color: #e3f2fd; margin-top: 15.2rem; height: 2rem;" data-bs-theme="light">
+        <p class="text-center">Desenvolvido por Nathanael 2025</p>
+    </div>
+</body>
+</html>
